@@ -1,0 +1,153 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+struct Product {
+    int id;
+    char name[50];
+    float price;
+    int quantity;
+};
+
+struct Product products[100];
+int count = 0;
+
+void addProduct();
+void displayProducts();
+void searchProduct();
+void updateStock();
+void generateBill();
+
+int main() {
+    int choice;
+
+    while (1) {
+        printf("\n===== SUPERMARKET BILLING SYSTEM =====\n");
+        printf("1. Add Product\n");
+        printf("2. Display Products\n");
+        printf("3. Search Product\n");
+        printf("4. Update Stock\n");
+        printf("5. Generate Bill\n");
+        printf("6. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1: addProduct(); break;
+            case 2: displayProducts(); break;
+            case 3: searchProduct(); break;
+            case 4: updateStock(); break;
+            case 5: generateBill(); break;
+            case 6: exit(0);
+            default: printf("Invalid choice!\n");
+        }
+    }
+}
+
+void addProduct() {
+    printf("Enter Product ID: ");
+    scanf("%d", &products[count].id);
+
+    printf("Enter Product Name: ");
+    scanf(" %[^\n]", products[count].name);
+
+    printf("Enter Price: ");
+    scanf("%f", &products[count].price);
+
+    printf("Enter Quantity: ");
+    scanf("%d", &products[count].quantity);
+
+    count++;
+    printf("Product added successfully!\n");
+}
+
+void displayProducts() {
+    int i;
+    printf("\nID\tName\tPrice\tQuantity\n");
+
+    for (i = 0; i < count; i++) {
+        printf("%d\t%s\t%.2f\t%d\n",
+               products[i].id,
+               products[i].name,
+               products[i].price,
+               products[i].quantity);
+    }
+}
+
+void searchProduct() {
+    int id, i, found = 0;
+
+    printf("Enter Product ID to search: ");
+    scanf("%d", &id);
+
+    for (i = 0; i < count; i++) {
+        if (products[i].id == id) {
+            printf("Product Found:\n");
+            printf("Name: %s\n", products[i].name);
+            printf("Price: %.2f\n", products[i].price);
+            printf("Stock: %d\n", products[i].quantity);
+            found = 1;
+            break;
+        }
+    }
+
+    if (!found)
+        printf("Product not found!\n");
+}
+
+void updateStock() {
+    int id, i, found = 0;
+
+    printf("Enter Product ID to update: ");
+    scanf("%d", &id);
+
+    for (i = 0; i < count; i++) {
+        if (products[i].id == id) {
+            printf("Current Stock: %d\n", products[i].quantity);
+            printf("Enter New Quantity: ");
+            scanf("%d", &products[i].quantity);
+            printf("Stock updated successfully!\n");
+            found = 1;
+            break;
+        }
+    }
+
+    if (!found)
+        printf("Product not found!\n");
+}
+
+void generateBill() {
+    int id, qty, i, found = 0;
+    float total;
+
+    printf("Enter Product ID: ");
+    scanf("%d", &id);
+
+    printf("Enter Quantity: ");
+    scanf("%d", &qty);
+
+    for (i = 0; i < count; i++) {
+        if (products[i].id == id) {
+
+            if (products[i].quantity < qty) {
+                printf("Not enough stock!\n");
+                return;
+            }
+
+            total = products[i].price * qty;
+
+            printf("\n===== BILL =====\n");
+            printf("Product: %s\n", products[i].name);
+            printf("Price: %.2f\n", products[i].price);
+            printf("Quantity: %d\n", qty);
+            printf("Total: %.2f\n", total);
+
+            products[i].quantity -= qty;
+            found = 1;
+            break;
+        }
+    }
+
+    if (!found)
+        printf("Product not found!\n");
+}
